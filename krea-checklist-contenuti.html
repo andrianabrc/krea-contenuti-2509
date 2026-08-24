@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KREA · Check-list contenuti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --porcelain:#FAF8F4;
+    --surface:#FFFFFF;
+    --ink:#1B1A18;
+    --muted:#8B857A;
+    --hair:#EBE6DC;
+    --gold:#C0912F;
+    --gold-soft:#E9CE86;
+    --glow:rgba(201,153,60,.45);
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;
+    background:var(--porcelain);
+    color:var(--ink);
+    font-family:"Inter",system-ui,sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:64px;
+  }
+  .wrap{max-width:540px;margin:0 auto;padding:0 20px;}
+
+  /* ---------- Header ---------- */
+  header{padding:38px 0 20px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;
+  }
+  .brand{
+    font-family:"Inter";font-weight:600;
+    letter-spacing:.42em;font-size:22px;text-transform:uppercase;
+    margin:2px 0 22px;padding-left:.42em;
+  }
+  h1{
+    font-family:"Fraunces",serif;font-weight:500;
+    font-size:34px;line-height:1.08;margin:0 0 10px;letter-spacing:-.01em;
+  }
+  .edition{
+    display:inline-block;font-size:12.5px;letter-spacing:.04em;
+    color:var(--gold);border:1px solid var(--gold-soft);
+    border-radius:100px;padding:5px 13px;font-weight:500;
+  }
+  .date{color:var(--muted);font-size:14px;margin-top:14px;}
+
+  /* ---------- Progress (signature: la barra si "illumina") ---------- */
+  .progress-shell{
+    position:sticky;top:0;z-index:20;
+    background:linear-gradient(var(--porcelain) 72%,transparent);
+    padding:14px 0 16px;margin-top:6px;
+  }
+  .progress-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;}
+  .progress-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+  .progress-count{font-family:"Fraunces",serif;font-size:17px;color:var(--ink);}
+  .track{height:8px;border-radius:100px;background:var(--hair);overflow:hidden;}
+  .fill{
+    height:100%;width:0%;border-radius:100px;
+    background:linear-gradient(90deg,var(--gold-soft),var(--gold));
+    box-shadow:0 0 0 var(--glow);
+    transition:width .55s cubic-bezier(.22,.61,.36,1),box-shadow .55s ease;
+  }
+  .fill.lit{box-shadow:0 0 16px var(--glow);}
+
+  /* ---------- Sections ---------- */
+  section{
+    background:var(--surface);border:1px solid var(--hair);border-radius:18px;
+    padding:22px 20px 8px;margin:16px 0;
+  }
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:4px;}
+  .sec-num{font-family:"Fraunces",serif;font-size:15px;color:var(--gold);width:26px;flex:none;}
+  h2{font-family:"Fraunces",serif;font-weight:500;font-size:23px;line-height:1.15;margin:0;}
+  .sec-sub{color:var(--muted);font-size:13.5px;margin:6px 0 4px 38px;padding-bottom:6px;}
+
+  .group-title{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+    font-weight:600;margin:20px 0 2px 38px;
+  }
+  .group-note{color:var(--muted);font-size:13px;margin:2px 0 6px 38px;font-style:italic;}
+
+  /* ---------- Checklist items ---------- */
+  .item{display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--hair);cursor:pointer;}
+  .item:first-of-type{border-top:none;}
+  .box{
+    flex:none;width:24px;height:24px;border-radius:7px;border:1.6px solid #CFC8BB;
+    background:#fff;margin-top:1px;position:relative;transition:.18s;
+  }
+  .item input{position:absolute;opacity:0;pointer-events:none;}
+  .item input:checked + .box{background:var(--gold);border-color:var(--gold);}
+  .box:after{
+    content:"";position:absolute;left:8px;top:4px;width:5px;height:10px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(0);
+    transition:.18s;transition-delay:.03s;
+  }
+  .item input:checked + .box:after{transform:rotate(45deg) scale(1);}
+  .txt{font-size:15px;line-height:1.45;padding-top:1px;}
+  .item input:checked ~ .txt{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--hair);}
+  .txt b{font-weight:600;}
+  .path{
+    font-size:13px;color:var(--muted);background:#F5F1E9;
+    border-radius:6px;padding:1px 6px;
+  }
+  .shot{color:var(--gold);font-weight:600;}
+  .dur{color:var(--muted);font-size:13px;}
+
+  /* ---------- Table (calendario) ---------- */
+  table{width:100%;border-collapse:collapse;margin:6px 0 14px;}
+  th,td{text-align:left;padding:11px 4px;border-bottom:1px solid var(--hair);font-size:15px;}
+  th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;}
+  td.h{font-family:"Fraunces",serif;color:var(--gold);font-size:17px;white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+  .total-row td{border-top:2px solid var(--ink);font-weight:600;}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin:26px 0 0;padding-bottom:20px;}
+  .reset{
+    display:block;margin:22px auto 0;background:none;border:1px solid var(--hair);
+    color:var(--muted);font-family:inherit;font-size:13px;border-radius:100px;
+    padding:9px 18px;cursor:pointer;
+  }
+  .reset:active{background:var(--hair);}
+
+  a{color:var(--gold);}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Studio parrucchieri</div>
+    <div class="brand">Krea</div>
+    <h1>Check-list<br>contenuti</h1>
+    <div style="margin-top:14px"><span class="edition">✦ Edizione riapertura</span></div>
+    <div class="date">Settimana del 24 agosto 2026 · Primo giorno</div>
+  </header>
+
+  <div class="progress-shell">
+    <div class="progress-meta">
+      <span class="progress-label">Avanzamento</span>
+      <span class="progress-count"><span id="done">0</span> / <span id="tot">0</span></span>
+    </div>
+    <div class="track"><div class="fill" id="fill"></div></div>
+  </div>
+
+  <!-- 01 IMPOSTAZIONI IPHONE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2>Impostazioni iPhone</h2></div>
+    <p class="sec-sub">Da controllare una volta sola, prima di iniziare.</p>
+
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Pulisci l'obiettivo posteriore con un panno morbido</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Imposta il video su <b>4K a 30 fps</b> <span class="path">Impostazioni › Fotocamera › Registra video</span></span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Attiva la <b>Griglia</b> per tenere le inquadrature dritte <span class="path">Impostazioni › Fotocamera › Griglia</span></span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Attiva <b>Mantieni impostazioni</b></span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Gira <b>sempre in verticale (9:16)</b></span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Attiva <b>Non disturbare</b> in modo da non ricevere notifiche o chiamate durante le riprese</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Luminosità dello schermo al massimo per giudicare bene l'inquadratura</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Puoi fare <b>zoom x2</b> se la luminosità dell'ambiente lo permette. Se vedi che la qualità del video non è il massimo, riprendi in <b>1x</b></span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Blocca fuoco ed esposizione: tieni premuto sul punto finché appare <b>AE/AF Lock</b></span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Tieni il telefono con <b>due mani</b> o appoggiato per evitare clip mosse, e non fare movimenti bruschi</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Ogni inquadratura deve durare <b>almeno 7–10 sec</b></span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">La luce deve essere davanti al soggetto, <b>mai controluce</b> (attenzione alle finestre alle spalle)</span></label>
+  </section>
+
+  <!-- 02 CONTENUTI DELLA SETTIMANA -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2>Contenuti della settimana</h2></div>
+    <p class="sec-sub">Settimana di riapertura. In totale: 3 Reel + le Storie di riapertura.</p>
+
+    <!-- Stories -->
+    <div class="group-title">◐ Storie di riapertura — giralo per primo, quando non ci sono ancora clienti</div>
+    <div class="group-note">Appena aperto, con il salone in ordine e le luci accese. Clip brevi da 5–7 secondi l'una.</div>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 1</span> — Esterno: insegna KREA, mano che apre la porta (fai attenzione a non vederti troppo nei video). Al massimo chiedi a <b>Valentina</b> o <b>Ivana</b> di aprire la porta: se si vedono loro non è un problema.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 2</span> — Interno: panoramica <b>lenta</b> da sinistra a destra del salone pronto e pulito.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 3</span> — Dettaglio accogliente in primo piano: fiori, prodotti in vetrina, postazione in ordine.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 4</span> — Riprendi Valentina e Ivana che sistemano delle cose: magari mettono su un carrello prodotti, spazzole, phon, oppure preparano l'occorrente per la schiaritura.</span></label>
+
+    <!-- Reel 1 -->
+    <div class="group-title">① Reel · Dietro le quinte della riapertura</div>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 1</span> — Esterno salone con insegna, soggetto centrato. (riutilizzeremo le riprese delle Storie)</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 2</span> — Mani che preparano la postazione: spazzole, phon, prodotti. Dettaglio ravvicinato.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 3</span> — Panoramica del salone pronto ad accogliere.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 4</span> — Ivana e Valentina che accolgono le clienti e fanno le consulenze.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 5</span> — Ivana e Valentina insieme al team al lavoro.</span></label>
+
+    <!-- Reel 2 GHD -->
+    <div class="group-title">② Reel · Piastra GHD in uso</div>
+    <div class="group-note">Cerca un ambiente caldo e accogliente del salone con una buona luce.</div>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 1</span> — Prodotto: la piastra GHD in primo piano su sfondo pulito, accanto alla confezione se c'è.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 2</span> — Mano che accende la piastra / dettaglio del prodotto.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 3</span> — La piastra in azione su una ciocca: ripresa ravvicinata che segue il movimento dall'alto verso il basso. (se possibile)</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 4</span> — La ciocca appena fatta in movimento, per mostrare la lucentezza.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 5</span> — Risultato finale sull'intera capigliatura, da dietro.</span></label>
+    <div class="group-note">Se non è possibile riprendere l'utilizzo e il risultato finale, chiedi a Valentina di farlo quando ci sarà la cliente ideale; intanto riprendi la piastra e le mani che la accendono.</div>
+
+    <!-- Reel 3 LightUp -->
+    <div class="group-title">③ Reel · Prima e dopo LightUp</div>
+    <div class="group-note">Gira il “prima” e il “dopo” dalla <b>stessa angolazione, stessa distanza, stessa luce</b>.</div>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 1 · PRIMA</span> — Capelli asciutti, ripresi da dietro e di lato con luce naturale. Il colore di partenza si deve vedere bene.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 2</span> — Dettaglio delle mani che lavorano.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 3</span> — Momento in lavorazione (stagnola).</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 4 · DOPO</span> — Risultato finito e piastrato, da dietro con movimento lento per far brillare i riflessi.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 5</span> — Dettaglio ravvicinato della sfumatura vicino alla radice.</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt"><span class="shot">Inq. 6</span> — La cliente si gira e sorride / gioca con i capelli.</span></label>
+    <div class="group-note">Se non è possibile riprendere il dopo, chiedi a Valentina di farlo.</div>
+  </section>
+
+  <!-- 03 CALENDARIO ORE -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2>Calendario ore</h2></div>
+    <p class="sec-sub">Ti mando questa check-list ogni venerdì; la visita in salone si farà martedì o mercoledì, con gli orari in base a quando c'è più bisogno.</p>
+    <table>
+      <tr><th>Settimana</th><th>Ore</th><th>Focus</th></tr>
+      <tr><td class="h">1</td><td>2 ore</td><td>Riapertura + primi Reel</td></tr>
+      <tr><td class="h">2</td><td>1 ora</td><td>Servizi in salone</td></tr>
+      <tr><td class="h">3</td><td>2 ore</td><td>Prima/dopo + dietro le quinte</td></tr>
+      <tr class="total-row"><td class="h" style="color:var(--ink)">Tot</td><td>5 ore</td><td>al mese</td></tr>
+    </table>
+  </section>
+
+  <!-- 04 INVIO -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2>Invio via Telegram</h2></div>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Invia i video <b>come “File”</b> (graffetta › File), non come video normale: così non vengono compressi e resta il 4K</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Manda tutte le clip grezze, <b>senza montarle</b></span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Raggruppa per contenuto e scrivi due parole in didascalia (es. “LightUp prima/dopo”, “GHD”, “Storie riapertura”)</span></label>
+    <label class="item"><input type="checkbox"><span class="box"></span><span class="txt">Invia tutto <b>lo stesso giorno</b> delle riprese</span></label>
+  </section>
+
+  <button class="reset" id="reset">Azzera le spunte</button>
+  <footer>KREA · Documento a cura di AB Digital Marketing Studio · Nuova edizione ogni venerdì</footer>
+
+</div>
+
+<script>
+(function(){
+  var boxes=[].slice.call(document.querySelectorAll('.item input'));
+  var fill=document.getElementById('fill');
+  var done=document.getElementById('done');
+  var tot=document.getElementById('tot');
+  var KEY='krea-checklist-riapertura';
+  tot.textContent=boxes.length;
+
+  function save(){
+    try{localStorage.setItem(KEY,JSON.stringify(boxes.map(function(b){return b.checked;})));}catch(e){}
+  }
+  function load(){
+    try{
+      var s=JSON.parse(localStorage.getItem(KEY)||'[]');
+      boxes.forEach(function(b,i){if(s[i])b.checked=true;});
+    }catch(e){}
+  }
+  function render(){
+    var n=boxes.filter(function(b){return b.checked;}).length;
+    done.textContent=n;
+    var pct=boxes.length?Math.round(n/boxes.length*100):0;
+    fill.style.width=pct+'%';
+    fill.classList.toggle('lit',pct>0);
+  }
+  load();render();
+  boxes.forEach(function(b){b.addEventListener('change',function(){render();save();});});
+  document.getElementById('reset').addEventListener('click',function(){
+    boxes.forEach(function(b){b.checked=false;});render();save();
+  });
+})();
+</script>
+</body>
+</html>
